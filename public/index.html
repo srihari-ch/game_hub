@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Game Hub Bingo</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Game Hub</p>
+        <h1>Bingo Duel</h1>
+        <p class="sub">Play a live 1v1 bingo match with anyone, anywhere.</p>
+      </div>
+      <div class="badge">
+        <span>Real-time</span>
+        <span>2 Players</span>
+      </div>
+    </header>
+
+    <section class="panel" id="lobby">
+      <div class="panel-block">
+        <h2>Create a Room</h2>
+        <label>Name</label>
+        <input id="create-name" placeholder="Player 1" />
+        <button id="create-room">Create Room</button>
+      </div>
+      <div class="panel-block">
+        <h2>Join a Room</h2>
+        <label>Name</label>
+        <input id="join-name" placeholder="Player 2" />
+        <label>Room Code</label>
+        <input id="join-code" placeholder="ABCD" />
+        <button id="join-room">Join Room</button>
+      </div>
+    </section>
+
+    <section class="game hidden" id="game">
+      <div class="game-header">
+        <div>
+          <h2>Room <span id="room-code">----</span></h2>
+          <p id="status">Waiting for a second player...</p>
+        </div>
+        <button id="reset-game" class="ghost">New Game</button>
+      </div>
+      <div class="game-grid">
+        <div class="card">
+          <h3>Your Board</h3>
+          <div class="presets">
+            <p class="hint">Choose a preset to fill instantly (locked after you start).</p>
+            <div id="preset-list" class="preset-list"></div>
+          </div>
+          <div id="board" class="board"></div>
+          <p class="lines">Lines: <span id="lines-count">0</span></p>
+        </div>
+        <div class="card">
+          <h3>Call a Number</h3>
+          <p class="hint" id="turn-hint">Create or join a room to start.</p>
+          <div id="number-grid" class="numbers"></div>
+        </div>
+        <div class="card">
+          <h3>Called Numbers</h3>
+          <div id="called-list" class="called"></div>
+        </div>
+        <div class="card">
+          <h3>Not Kept Numbers</h3>
+          <p class="hint">Removed numbers will show here and get reused on your next click.</p>
+          <div id="recycled-list" class="called"></div>
+        </div>
+      </div>
+      <div id="message" class="message"></div>
+    </section>
+  </div>
+  <div id="preset-tooltip" class="preset-tooltip hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
