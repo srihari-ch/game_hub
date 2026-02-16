@@ -324,6 +324,47 @@ button.ghost {
   display: none;
 }
 
+.winner-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.75);
+  z-index: 60;
+  padding: 20px;
+}
+
+.winner-card {
+  background: #0b1120;
+  border: 1px solid rgba(148,163,184,0.3);
+  border-radius: 18px;
+  padding: 24px;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 24px 48px rgba(2, 6, 23, 0.6);
+}
+
+.winner-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.winner-card h2 {
+  margin: 6px 0 8px;
+  font-size: 28px;
+}
+
+.winner-sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
 @media (max-width: 720px) {
   .hero {
     flex-direction: column;

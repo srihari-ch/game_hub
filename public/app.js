@@ -16,6 +16,9 @@ const calledList = document.getElementById("called-list");
 const recycledList = document.getElementById("recycled-list");
 const presetList = document.getElementById("preset-list");
 const presetTooltip = document.getElementById("preset-tooltip");
+const winnerModal = document.getElementById("winner-modal");
+const winnerNameEl = document.getElementById("winner-name");
+const winnerClose = document.getElementById("winner-close");
 const messageEl = document.getElementById("message");
 const turnHint = document.getElementById("turn-hint");
 const resetBtn = document.getElementById("reset-game");
@@ -395,6 +398,7 @@ function renderStatus() {
   if (state.snapshot.state === "waiting") {
     statusEl.textContent = "Waiting for a second player...";
     turnHint.textContent = "Click your board to set numbers. Invite a friend to join with the room code.";
+    hideWinnerModal();
     return;
   }
   if (state.snapshot.state === "finished") {
@@ -404,6 +408,7 @@ function renderStatus() {
     turnHint.textContent = winnerName + " wins. Start a new game to play again.";
     return;
   }
+  hideWinnerModal();
   statusEl.textContent = "Players: " + players.map((p) => p.name).join(" vs ");
   if (canCustomize()) {
     turnHint.textContent = "Customize your board now. Click again to remove a number.";
@@ -411,6 +416,25 @@ function renderStatus() {
   }
   const isYourTurn = state.snapshot.turn === socket.id;
   turnHint.textContent = isYourTurn ? "Your turn to call a number." : "Opponent is calling.";
+}
+
+function showWinnerModal(name) {
+  if (!winnerModal || !winnerNameEl) {
+    return;
+  }
+  winnerNameEl.textContent = name || "Winner";
+  winnerModal.classList.remove("hidden");
+}
+
+function hideWinnerModal() {
+  if (!winnerModal) {
+    return;
+  }
+  winnerModal.classList.add("hidden");
+}
+
+if (winnerClose) {
+  winnerClose.addEventListener("click", hideWinnerModal);
 }
 
 function renderAll() {
@@ -483,6 +507,9 @@ socket.on("state_update", (snapshot) => {
   state.snapshot = snapshot;
   if (snapshot.last_called) {
     showMessage("Last call: " + snapshot.last_called);
+  }
+  if (snapshot.state === "finished" && snapshot.winner) {
+    showWinnerModal(snapshot.winner.name);
   }
   renderAll();
 });
